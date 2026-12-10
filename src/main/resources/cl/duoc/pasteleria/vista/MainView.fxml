@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="15.0" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.pasteleria.controlador.MainController">
+    <padding>
+        <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+    </padding>
+
+    <Label style="-fx-font-size: 20px; -fx-font-weight: bold;" text="Gestión de Pedidos - Pastelería" />
+
+    <HBox spacing="10.0">
+        <VBox spacing="8.0" prefWidth="320.0" style="-fx-border-color: #cccccc; -fx-padding: 10; -fx-border-radius: 5;">
+            <Label style="-fx-font-weight: bold;" text="Datos del Cliente" />
+            <TextField fx:id="txtRut" promptText="RUT Cliente (ej: 12345678-9)" />
+            <TextField fx:id="txtNombre" promptText="Nombre Completo" />
+            <TextField fx:id="txtTelefono" promptText="Teléfono" />
+
+            <Separator />
+
+            <Label style="-fx-font-weight: bold;" text="Datos del Pedido" />
+            <TextField fx:id="txtCodigo" promptText="Código Pedido" />
+            <TextField fx:id="txtDescripcion" promptText="Descripción" />
+            <TextField fx:id="txtCantidad" promptText="Cantidad" />
+            <ComboBox fx:id="cmbTipo" promptText="Tipo de Producto" onAction="#onTipoChanged" prefWidth="300.0" />
+            <ComboBox fx:id="cmbEstado" promptText="Estado" prefWidth="300.0" />
+
+            <VBox fx:id="panelTorta" spacing="5.0" visible="false" managed="false">
+                <TextField fx:id="txtPisos" promptText="Número de Pisos" />
+                <ComboBox fx:id="cmbCobertura" promptText="Cobertura" prefWidth="300.0" />
+            </VBox>
+
+            <VBox fx:id="panelCupcakes" spacing="5.0" visible="false" managed="false">
+                <ComboBox fx:id="cmbDecoracion" promptText="Decoración" prefWidth="300.0" />
+                <CheckBox fx:id="chkCajaRegalo" text="Incluye Caja de Regalo" />
+            </VBox>
+
+            <VBox fx:id="panelGalletas" spacing="5.0" visible="false" managed="false">
+                <TextField fx:id="txtTipoMasa" promptText="Tipo de Masa" />
+                <TextField fx:id="txtTamano" promptText="Tamaño en cm" />
+            </VBox>
+
+            <Button text="Registrar Pedido" onAction="#onGuardar" prefWidth="300.0" style="-fx-background-color: #28a745; -fx-text-fill: white; -fx-font-weight: bold;" />
+        </VBox>
+
+        <VBox spacing="10.0" HBox.hgrow="ALWAYS">
+            <HBox spacing="10.0" alignment="CENTER_LEFT">
+                <TextField fx:id="txtFiltroEstado" promptText="Filtrar por Estado" prefWidth="200.0" />
+                <Button text="Filtrar" onAction="#onFiltrar" />
+                <Button text="Limpiar Filtro" onAction="#onLimpiarFiltro" />
+                <Button text="Eliminar Seleccionado" onAction="#onEliminar" style="-fx-background-color: #dc3545; -fx-text-fill: white;" />
+            </HBox>
+
+            <TableView fx:id="tablaPedidos" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colCodigo" text="Código" prefWidth="70.0" />
+                    <TableColumn fx:id="colCliente" text="Cliente" prefWidth="120.0" />
+                    <TableColumn fx:id="colTipo" text="Tipo" prefWidth="80.0" />
+                    <TableColumn fx:id="colDescripcion" text="Descripción" prefWidth="140.0" />
+                    <TableColumn fx:id="colCantidad" text="Cant." prefWidth="50.0" />
+                    <TableColumn fx:id="colEstado" text="Estado" prefWidth="90.0" />
+                    <TableColumn fx:id="colPrecio" text="Total ($)" prefWidth="80.0" />
+                </columns>
+            </TableView>
+
+            <HBox spacing="10.0" alignment="CENTER_LEFT">
+                <Button text="Ver Instrucciones de Conservación" onAction="#onVerConservacion" />
+            </HBox>
+        </VBox>
+    </HBox>
+</VBox>
